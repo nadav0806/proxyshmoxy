@@ -1,4 +1,5 @@
 import json
+import random
 import httpx
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -10,7 +11,7 @@ app = FastAPI(title="Country Proxy Gateway")
 PROXIES_FILE = Path(__file__).parent / "proxies.json"
 
 
-def load_proxies() -> dict[str, str]:
+def load_proxies() -> dict[str, list[str]]:
     with open(PROXIES_FILE) as f:
         return json.load(f)
 
@@ -28,13 +29,15 @@ async def proxy_request(req: ProxyRequest):
     proxies = load_proxies()
 
     country = req.country.upper()
-    proxy_url = proxies.get(country)
+    proxy_list = proxies.get(country)
 
-    if proxy_url is None:
+    if not proxy_list:
         raise HTTPException(
             status_code=404,
             detail=f"No proxy configured for country '{country}'",
         )
+
+    proxy_url = random.choice(proxy_list)
 
     method = req.method.upper()
     allowed_methods = {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}

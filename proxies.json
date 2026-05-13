@@ -1,6 +1,16 @@
 {
-  "US": "http://user:pass@us-proxy.example.com:8080",
-  "GB": "http://user:pass@gb-proxy.example.com:8080",
-  "DE": "http://user:pass@de-proxy.example.com:8080",
-  "IL": "http://user:pass@il-proxy.example.com:8080"
+  "US": [
+    "http://user:pass@us-proxy1.example.com:8080",
+    "http://user:pass@us-proxy2.example.com:8080"
+  ],
+  "GB": [
+    "http://user:pass@gb-proxy1.example.com:8080"
+  ],
+  "DE": [
+    "http://user:pass@de-proxy1.example.com:8080",
+    "http://user:pass@de-proxy2.example.com:8080"
+  ],
+  "IL": [
+    "http://user:pass@il-proxy1.example.com:8080"
+  ]
 }
