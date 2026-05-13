@@ -1,0 +1,8 @@
+services:
+  proxy-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./proxies.json:/app/proxies.json
+    restart: unless-stopped
